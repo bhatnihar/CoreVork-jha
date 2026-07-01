@@ -1,16 +1,55 @@
-# React + Vite
+# CoreVork — Job Hazard Analysis (JHA) Module
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> A fast, minimalist EHS tool for building Job Hazard Analyses on a tablet in under 5 minutes.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What is this?
 
-## React Compiler
+The JHA module is part of the **CoreVork EHS Platform**. It lets safety supervisors quickly break down a dangerous job into steps, identify hazards, assign control measures, capture a digital signature, and export a branded PDF — all from a browser, with no specialist software required.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Built as an API-first Single Page Application (SPA). No custom backend server. React talks directly to Supabase.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+
+- **Dynamic step builder** — add and remove sequential job steps on the fly
+- **Auto-suggest library** — 30+ standard hazards and controls with fuzzy search (typo-tolerant)
+- **Digital signature** — touch/mouse canvas capture for worker sign-off
+- **PDF export** — branded, audit-ready PDF generated entirely client-side
+- **Auto-save to database** — every completed JHA is persisted to Supabase
+- **Tablet-first UI** — strict black & white minimalist design, tested at 768px
+
+---
+
+## Tech Stack
+
+| Layer | Tool | Why |
+|---|---|---|
+| Frontend | React + Vite | Fast SPA with instant HMR in development |
+| Styling | Tailwind CSS | Utility-first — no separate CSS files |
+| Database / API | Supabase (Postgres) | Managed DB + auto-generated REST API + RLS |
+| Fuzzy Search | Fuse.js | Powers hazard/control autocomplete |
+| Signature | react-signature-canvas | Canvas-based digital sign-off |
+| PDF | jsPDF | Client-side PDF generation |
+| Hosting | Vercel | One-command deploys + custom domain |
+
+---
+
+## Project Structure
+
+```
+corevork-jha/
+├── public/
+├── src/
+│   ├── App.jsx           # Main application — all components and logic
+│   ├── supabaseClient.js # Supabase connection (URL + anon key)
+│   ├── index.css         # Tailwind base imports
+│   └── main.jsx          # React entry point
+├── .env                  # Local environment variables (never commit this)
+├── index.html
+├── tailwind.config.js
+├── vite.config.js
+└── package.json
+```
